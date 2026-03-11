@@ -1,0 +1,10 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+  <h2>Delete Savings Goal</h2>
+  <p>Are you sure you want to delete the goal "{{ goal.name }}"?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background: red; color: white;">Delete</button>
+    <a href="{% url 'settings' %}">Cancel</a>
+  </form>
+{% endblock %}

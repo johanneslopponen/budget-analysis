@@ -1,0 +1,286 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-14 22:58+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: tracker/forms.py:7
+msgid "File"
+msgstr "Fil"
+
+#: tracker/forms.py:8
+msgid "Select Account"
+msgstr "Välj konto"
+
+#: tracker/forms.py:8 tracker/models.py:52 tracker/models.py:63
+#: tracker/models.py:81 tracker/templates/tracker/dashboard.html:33
+msgid "Account"
+msgstr "Konto"
+
+#: tracker/forms.py:12 tracker/models.py:57 tracker/models.py:76
+#: tracker/templates/tracker/dashboard.html:72
+msgid "Date"
+msgstr "Datum"
+
+#: tracker/forms.py:13 tracker/models.py:58 tracker/models.py:77
+#: tracker/templates/tracker/dashboard.html:72
+msgid "Text"
+msgstr "Text"
+
+#: tracker/forms.py:14 tracker/models.py:60 tracker/models.py:78
+#: tracker/templates/tracker/dashboard.html:72
+msgid "Amount"
+msgstr "Belopp"
+
+#: tracker/forms.py:15 tracker/models.py:79
+msgid "Is Income"
+msgstr "Är inkomst"
+
+#: tracker/forms.py:16 tracker/models.py:24 tracker/models.py:62
+#: tracker/models.py:80 tracker/templates/tracker/dashboard.html:72
+msgid "Label"
+msgstr "Etikett"
+
+#: tracker/models.py:6 tracker/models.py:17 tracker/models.py:29
+#: tracker/models.py:89
+msgid "Name"
+msgstr "Namn"
+
+#: tracker/models.py:12
+msgid "Label Group"
+msgstr "Etikettgrupp"
+
+#: tracker/models.py:13 tracker/templates/tracker/settings.html:22
+msgid "Label Groups"
+msgstr "Etikettgrupper"
+
+#: tracker/models.py:18
+msgid "Groups"
+msgstr "Grupper"
+
+#: tracker/models.py:25 tracker/templates/tracker/settings.html:6
+msgid "Labels"
+msgstr "Etiketter"
+
+#: tracker/models.py:30
+msgid "Starting Balance"
+msgstr "Startsaldo"
+
+#: tracker/models.py:31
+msgid "Is Main"
+msgstr "Är huvudkonto"
+
+#: tracker/models.py:53 tracker/templates/tracker/dashboard.html:11
+msgid "Accounts"
+msgstr "Konton"
+
+#: tracker/models.py:59 tracker/templates/tracker/dashboard.html:72
+msgid "Type"
+msgstr "Typ"
+
+#: tracker/models.py:61 tracker/templates/tracker/dashboard.html:72
+msgid "Balance"
+msgstr "Saldo"
+
+#: tracker/models.py:64
+msgid "Imported"
+msgstr "Importerad"
+
+#: tracker/models.py:65 tracker/templates/tracker/dashboard.html:72
+msgid "AI Description"
+msgstr "AI-beskrivning"
+
+#: tracker/models.py:71
+msgid "Transaction"
+msgstr "Transaktion"
+
+#: tracker/models.py:72
+msgid "Transactions"
+msgstr "Transaktioner"
+
+#: tracker/models.py:84
+msgid "Manual Entry"
+msgstr "Manuell post"
+
+#: tracker/models.py:85
+msgid "Manual Entries"
+msgstr "Manuella poster"
+
+#: tracker/models.py:90
+msgid "Target Amount"
+msgstr "Måbelopp"
+
+#: tracker/models.py:91
+msgid "Current Amount"
+msgstr "Nuvarande belopp"
+
+#: tracker/models.py:94
+msgid "Savings Goal"
+msgstr "Sparmål"
+
+#: tracker/models.py:95 tracker/templates/tracker/dashboard.html:109
+#: tracker/templates/tracker/settings.html:31
+msgid "Savings Goals"
+msgstr "Sparmål"
+
+#: tracker/templates/tracker/base.html:7
+msgid "Budget Analysis"
+msgstr "Budgetanalys"
+
+#: tracker/templates/tracker/base.html:29
+#: tracker/templates/tracker/dashboard.html:4
+msgid "Dashboard"
+msgstr "Instrumentpanel"
+
+#: tracker/templates/tracker/base.html:30
+msgid "Add Manual"
+msgstr "Lägg till manuell"
+
+#: tracker/templates/tracker/base.html:31
+#: tracker/templates/tracker/dashboard.html:68
+#: tracker/templates/tracker/settings.html:4
+msgid "Settings"
+msgstr "Inställningar"
+
+#: tracker/templates/tracker/base.html:32
+msgid "Investments"
+msgstr "Investeringar"
+
+#: tracker/templates/tracker/dashboard.html:6
+#: tracker/templates/tracker/dashboard.html:77
+msgid "Income"
+msgstr "Inkomst"
+
+#: tracker/templates/tracker/dashboard.html:6
+msgid "Expenses"
+msgstr "Utgifter"
+
+#: tracker/templates/tracker/dashboard.html:9
+msgid "Overall Balance"
+msgstr "Totalt saldo"
+
+#: tracker/templates/tracker/dashboard.html:19
+msgid "Charts"
+msgstr "Diagram"
+
+#: tracker/templates/tracker/dashboard.html:30
+msgid "Transactions (latest)"
+msgstr "Transaktioner (senaste)"
+
+#: tracker/templates/tracker/dashboard.html:35
+msgid "All"
+msgstr "Alla"
+
+#: tracker/templates/tracker/dashboard.html:45
+msgid "Per page"
+msgstr "Per sida"
+
+#: tracker/templates/tracker/dashboard.html:60
+msgid "Search"
+msgstr "Sök"
+
+#: tracker/templates/tracker/dashboard.html:61
+msgid "Search..."
+msgstr "Sök..."
+
+#: tracker/templates/tracker/dashboard.html:62
+msgid "Go"
+msgstr "Gå"
+
+#: tracker/templates/tracker/dashboard.html:72
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: tracker/templates/tracker/dashboard.html:77
+msgid "Expense"
+msgstr "Utgift"
+
+#: tracker/templates/tracker/dashboard.html:91
+msgid "No transactions"
+msgstr "Inga transaktioner"
+
+#: tracker/templates/tracker/dashboard.html:100
+#, python-format
+msgid "Page %(page_obj.number)s of %(page_obj.paginator.num_pages)s."
+msgstr "Sida %(page_obj.number)s av %(page_obj.paginator.num_pages)s."
+
+#: tracker/templates/tracker/dashboard.html:112
+#: tracker/templates/tracker/settings.html:34
+msgid "Edit"
+msgstr "Redigera"
+
+#: tracker/templates/tracker/dashboard.html:114
+#: tracker/templates/tracker/settings.html:36
+msgid "No goals"
+msgstr "Inga mål"
+
+#: tracker/templates/tracker/settings.html:9
+#: tracker/templates/tracker/settings.html:17
+msgid "Batch size"
+msgstr "Batchstorlek"
+
+#: tracker/templates/tracker/settings.html:11
+msgid "Regenerate labels"
+msgstr "Återskapa etiketter"
+
+#: tracker/templates/tracker/settings.html:14
+msgid "AI Descriptions"
+msgstr "AI-beskrivningar"
+
+#: tracker/templates/tracker/settings.html:19
+msgid "Regenerate AI descriptions"
+msgstr "Återskapa AI-beskrivningar"
+
+#: tracker/templates/tracker/settings.html:23
+msgid "Manage Label Groups"
+msgstr "Hantera etikettgrupper"
+
+#: tracker/templates/tracker/settings.html:25
+msgid "Data Management"
+msgstr "Datahantering"
+
+#: tracker/templates/tracker/settings.html:26
+msgid "Upload CSV"
+msgstr "Ladda upp CSV"
+
+#: tracker/templates/tracker/settings.html:27
+msgid "Add New Label"
+msgstr "Lägg till ny etikett"
+
+#: tracker/templates/tracker/settings.html:28
+msgid "Manage Accounts"
+msgstr "Hantera konton"
+
+#: tracker/templates/tracker/settings.html:29
+msgid "Clear All Data"
+msgstr "Rensa all data"
+
+#: tracker/templates/tracker/settings.html:34
+msgid "Delete"
+msgstr "Ta bort"
+
+#: tracker/templates/tracker/settings.html:39
+msgid "Add Savings Goal"
+msgstr "Lägg till sparmål"
+
+#: tracker/templates/tracker/settings.html:41
+msgid "Language"
+msgstr "Språk"
+
+#: tracker/templates/tracker/settings.html:55
+msgid "Change Language"
+msgstr "Ändra språk"

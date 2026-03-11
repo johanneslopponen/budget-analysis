@@ -1,0 +1,9 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+  <h2>Clear All Data</h2>
+  <p>This will permanently delete all Transactions, Manual Entries, Labels and Savings Goals. This action is irreversible.</p>
+  <form method="post">{% csrf_token %}
+    <button type="submit" class="btn">Confirm Clear All Data</button>
+    <a href="{% url 'dashboard' %}" style="margin-left:12px">Cancel</a>
+  </form>
+{% endblock %}

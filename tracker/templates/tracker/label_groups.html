@@ -1,0 +1,63 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+  <h2>Label Groups</h2>
+
+  <h3>Create New Group</h3>
+  <form method="post">
+    {% csrf_token %}
+    <label for="group_name">Group Name:</label>
+    <input type="text" name="group_name" id="group_name" required>
+    <button type="submit" name="create_group">Create Group</button>
+  </form>
+
+  <h3>Manage Groups</h3>
+  <form method="post">
+    {% csrf_token %}
+    {% for group in groups %}
+      <h4>{{ group.name }}</h4>
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <div>
+          <h5>Available Labels</h5>
+          <select multiple id="available_{{ group.id }}" style="width: 200px; height: 150px;">
+            {% for label in labels %}
+              {% if label not in group.label_set.all %}
+                <option value="{{ label.id }}">{{ label.name }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <button type="button" onclick="moveToAssigned({{ group.id }})">Add >></button><br><br>
+          <button type="button" onclick="moveToAvailable({{ group.id }})"><< Remove</button>
+        </div>
+        <div>
+          <h5>Assigned Labels</h5>
+          <select multiple name="group_{{ group.id }}" id="assigned_{{ group.id }}" style="width: 200px; height: 150px;">
+            {% for label in group.label_set.all %}
+              <option value="{{ label.id }}">{{ label.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    {% endfor %}
+    <button type="submit">Update Groups</button>
+  </form>
+
+  <script>
+    function moveToAssigned(groupId) {
+      const available = document.getElementById(`available_${groupId}`);
+      const assigned = document.getElementById(`assigned_${groupId}`);
+      Array.from(available.selectedOptions).forEach(option => {
+        assigned.appendChild(option);
+      });
+    }
+
+    function moveToAvailable(groupId) {
+      const available = document.getElementById(`available_${groupId}`);
+      const assigned = document.getElementById(`assigned_${groupId}`);
+      Array.from(assigned.selectedOptions).forEach(option => {
+        available.appendChild(option);
+      });
+    }
+  </script>
+{% endblock %}

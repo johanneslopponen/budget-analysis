@@ -1,0 +1,175 @@
+{% extends 'tracker/base.html' %}
+{% load i18n custom_tags %}
+{% block content %}
+  <h1>{% trans "Dashboard" %}</h1>
+    <div>
+      <strong>{% trans "Income" %}:</strong> {{ income|format_amount }} &nbsp; <strong>{% trans "Expenses" %}:</strong> {{ expenses|format_amount }}
+    </div>
+    <div>
+      <strong>{% trans "Overall Balance" %}:</strong> {{ overall_balance|format_amount }}
+    </div>
+    <h3>{% trans "Accounts" %}</h3>
+   <ul>
+     {% for a in accounts %}
+       <li>{{ a.name }}: {{ a.balance|format_amount }}</li>
+     {% empty %}
+       <li>No accounts</li>
+     {% endfor %}
+   </ul>
+   <h3>{% trans "Charts" %}</h3>
+   <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+     <div class="chart-container" style="flex: 1; min-width: 300px;"><canvas id="labelsChart" width="400" height="300"></canvas></div>
+     {% for group in group_sums %}
+       <div class="chart-container" style="flex: 1; min-width: 300px;"><canvas id="groupChart{{ forloop.counter }}" width="400" height="300"></canvas></div>
+     {% endfor %}
+   </div>
+   <h3>Monthly Income / Expenses</h3>
+   <div class="chart-container"><canvas id="monthlyChart" width="800" height="200"></canvas></div>
+    <h3>{% trans "Transactions (latest)" %}</h3>
+   <div style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+     <form method="get" style="display: inline;">
+       <label for="account">{% trans "Account" %}:</label>
+       <select name="account" id="account" onchange="this.form.submit()">
+         <option value="">{% trans "All" %}</option>
+         {% for account in accounts %}
+           <option value="{{ account.id }}" {% if selected_account_id == account.id|stringformat:"s" %}selected{% endif %}>{{ account.name }}</option>
+         {% endfor %}
+       </select>
+       {% if search_query %}
+         <input type="hidden" name="search" value="{{ search_query }}">
+       {% endif %}
+     </form>
+     <form method="get" style="display: inline;">
+       <label for="per_page">{% trans "Per page" %}:</label>
+       <select name="per_page" id="per_page" onchange="this.form.submit()">
+         <option value="20" {% if per_page == 20 %}selected{% endif %}>20</option>
+         <option value="50" {% if per_page == 50 %}selected{% endif %}>50</option>
+         <option value="100" {% if per_page == 100 %}selected{% endif %}>100</option>
+         <option value="200" {% if per_page == 200 %}selected{% endif %}>200</option>
+       </select>
+       {% if selected_account_id %}
+         <input type="hidden" name="account" value="{{ selected_account_id }}">
+       {% endif %}
+       {% if search_query %}
+         <input type="hidden" name="search" value="{{ search_query }}">
+       {% endif %}
+     </form>
+     <form method="get" style="display: inline-flex; gap: 5px; align-items: center;">
+       <label for="search">{% trans "Search" %}:</label>
+       <input type="text" name="search" id="search" value="{{ search_query }}" placeholder="{% trans 'Search...' %}">
+       <button type="submit">{% trans "Go" %}</button>
+       {% if selected_account_id %}
+         <input type="hidden" name="account" value="{{ selected_account_id }}">
+       {% endif %}
+       <input type="hidden" name="per_page" value="{{ per_page }}">
+     </form>
+  
+   </div>
+   <div style="overflow:auto">
+      <table>
+      <tr><th>{% trans "Date" %}</th><th>{% trans "Account" %}</th><th>{% trans "Text" %}</th><th>{% trans "Type" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Balance" %}</th><th>{% trans "Label" %}</th><th>{% trans "AI Description" %}</th><th>{% trans "Actions" %}</th></tr>
+      {% for entry in page_obj %}
+        <tr>
+          <td>{{ entry.obj.date }}</td>
+          <td>{% if entry.obj.account %}{{ entry.obj.account.name }}{% else %}-{% endif %}</td>
+          <td>{{ entry.obj.text }}</td>
+          <td>{% if entry.kind == 'transaction' %}{{ entry.obj.type }}{% else %}{% if entry.obj.is_income %}{% trans "Income" %}{% else %}{% trans "Expense" %}{% endif %}{% endif %}</td>
+          <td>
+            {% if entry.kind == 'transaction' %}
+              {{ entry.obj.amount|format_amount }}
+            {% else %}
+              {% if entry.obj.is_income %}
+                {{ entry.obj.amount|format_amount }}
+              {% else %}
+                -{{ entry.obj.amount|format_amount }}
+              {% endif %}
+            {% endif %}
+          </td>
+          <td>
+            {% if entry.kind == 'transaction' %}
+              {% if entry.obj.balance is not None %}{{ entry.obj.balance|format_amount }}
+              {% else %}{{ entry.obj.calculated_balance|format_amount }}
+              {% endif %}
+            {% else %}
+              {% if entry.obj.balance is not None %}{{ entry.obj.balance|format_amount }}
+              {% else %}{{ entry.obj.calculated_balance|format_amount }}
+              {% endif %}
+            {% endif %}
+          </td>
+          <td>{% if entry.obj.label %}{{ entry.obj.label.name }}{% else %}-{% endif %}</td>
+          <td>{% if entry.kind == 'transaction' and entry.obj.ai_description %}{{ entry.obj.ai_description }}{% else %}-{% endif %}</td>
+          <td>
+            {% if entry.kind == 'transaction' %}
+              <a href="{% url 'edit_transaction' entry.obj.id %}" style="display:inline-block; padding:4px 8px; background:#007bff; color:#fff; text-decoration:none; border-radius:4px; font-size:14px;">Edit</a>
+            {% else %}
+              <a href="{% url 'edit_manual' entry.obj.id %}" style="display:inline-block; padding:4px 8px; background:#007bff; color:#fff; text-decoration:none; border-radius:4px; font-size:14px;">Edit</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="9">{% trans "No transactions" %}</td></tr>
+      {% endfor %}
+    </table>
+   <div class="pagination" style="margin-top: 10px;">
+     {% if page_obj.has_previous %}
+       <a href="?page=1&per_page={{ per_page }}{% if selected_account_id %}&account={{ selected_account_id }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}">&laquo; first</a>
+       <a href="?page={{ page_obj.previous_page_number }}&per_page={{ per_page }}{% if selected_account_id %}&account={{ selected_account_id }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}">previous</a>
+     {% endif %}
+     <span class="current">
+       {% blocktrans %}Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.{% endblocktrans %}
+     </span>
+     {% if page_obj.has_next %}
+       <a href="?page={{ page_obj.next_page_number }}&per_page={{ per_page }}{% if selected_account_id %}&account={{ selected_account_id }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}">next</a>
+       <a href="?page={{ page_obj.paginator.num_pages }}&per_page={{ per_page }}{% if selected_account_id %}&account={{ selected_account_id }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}">last &raquo;</a>
+     {% endif %}
+   </div>
+  </div>
+
+   <h3>{% trans "Savings Goals" %}</h3>
+   <ul>
+     {% for g in goals %}
+       <li>{{ g.name }}: {{ g.current_amount|format_amount }} / {{ g.target_amount|format_amount }} ({{ g.progress_percent|floatformat:1 }}%) <a href="{% url 'edit_goal' g.id %}" style="display:inline-block; padding:4px 8px; background:#007bff; color:#fff; text-decoration:none; border-radius:4px; font-size:14px;">{% trans "Edit" %}</a></li>
+     {% empty %}
+       <li>{% trans "No goals" %}</li>
+     {% endfor %}
+   </ul>
+
+   <script>
+     const labelData = {{ label_sums|safe }};
+     const labels = labelData.map(x=>x.label);
+     const sums = labelData.map(x=>Math.abs(x.sum));
+      new Chart(document.getElementById('labelsChart'), {
+        type: 'pie',
+        data: {labels: labels, datasets: [{label: 'By label', data: sums}]},
+        options: {responsive:true,maintainAspectRatio:false, plugins: {title: {display: true, text: 'All Labels'}}}
+      });
+
+      const groupData = {{ group_sums|safe }};
+      groupData.forEach((group, index) => {
+        const canvasId = `groupChart${index + 1}`;
+        const groupLabels = group.sums.map(x=>x.label);
+        const groupSums = group.sums.map(x=>x.sum);
+        new Chart(document.getElementById(canvasId), {
+          type: 'pie',
+          data: {labels: groupLabels, datasets: [{label: `By ${group.group}`, data: groupSums}]},
+          options: {responsive:true,maintainAspectRatio:false, plugins: {title: {display: true, text: group.group}}}
+        });
+      });
+
+    // Monthly grouped bar chart for income & expenses
+    const monthLabels = {{ monthly_labels|safe }};
+    const monthIncome = {{ monthly_income|safe }};
+    const monthExpenses = {{ monthly_expenses|safe }};
+    new Chart(document.getElementById('monthlyChart'), {
+      type: 'bar',
+      data: {
+        labels: monthLabels,
+        datasets: [
+          {label: 'Income', data: monthIncome, backgroundColor: 'rgba(40,167,69,0.8)'},
+          {label: 'Expenses', data: monthExpenses, backgroundColor: 'rgba(220,53,69,0.8)'}
+        ]
+      },
+      options: {responsive:true,maintainAspectRatio:false, scales: {x: {stacked: false}, y: {beginAtZero: true}}}
+    });
+  </script>
+{% endblock %}

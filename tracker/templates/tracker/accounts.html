@@ -1,0 +1,25 @@
+{% extends 'tracker/base.html' %}
+{% load custom_tags %}
+{% block content %}
+  <h2>Accounts</h2>
+  <p><a href="{% url 'add_account' %}" style="background: #28a745; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px;">Add Account</a></p>
+  <table>
+    <tr><th>Name</th><th>Starting Balance</th><th>Main</th><th>Balance</th><th>Actions</th></tr>
+    {% for a in accounts %}
+      <tr>
+        <td>{{ a.name }}</td>
+         <td>{{ a.starting_balance|format_amount }}</td>
+         <td>{% if a.is_main %}Yes{% else %}No{% endif %}</td>
+         <td>{{ a.get_balance|format_amount }}</td>
+         <td>
+           <a href="{% url 'edit_account' a.id %}">Edit</a>
+           {% if not a.is_main %}
+             | <a href="{% url 'delete_account' a.id %}" style="color: red;">Delete</a>
+           {% endif %}
+         </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No accounts</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

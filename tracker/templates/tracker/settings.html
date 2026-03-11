@@ -1,0 +1,57 @@
+{% extends 'tracker/base.html' %}
+{% load i18n custom_tags %}
+{% block content %}
+  <h2>{% trans "Settings" %}</h2>
+
+  <h3>{% trans "Labels" %}</h3>
+  <form method="post" style="margin-bottom:8px">
+    {% csrf_token %}
+    <label for="batch_size">{% trans "Batch size" %}:</label>
+    <input type="number" name="batch_size" id="batch_size" value="50" min="1" max="100" style="width: 60px;" />
+    <button type="submit" name="regenerate_labels">{% trans "Regenerate labels" %}</button>
+  </form>
+
+  <h3>{% trans "AI Descriptions" %}</h3>
+  <form method="post" style="margin-bottom:8px">
+    {% csrf_token %}
+    <label for="desc_batch_size">{% trans "Batch size" %}:</label>
+    <input type="number" name="desc_batch_size" id="desc_batch_size" value="50" min="1" max="100" style="width: 60px;" />
+    <button type="submit" name="regenerate_descriptions">{% trans "Regenerate AI descriptions" %}</button>
+  </form>
+
+  <h3>{% trans "Label Groups" %}</h3>
+  <p><a href="{% url 'label_groups' %}" style="display:inline-block; padding:8px 12px; background:#007bff; color:#fff; text-decoration:none; border-radius:6px; font-size:15px;">{% trans "Manage Label Groups" %}</a></p>
+
+  <h3>{% trans "Data Management" %}</h3>
+  <p><a href="{% url 'upload_csv' %}" style="display:inline-block; padding:8px 12px; background:#007bff; color:#fff; text-decoration:none; border-radius:6px; font-size:15px;">{% trans "Upload CSV" %}</a></p>
+  <p><a href="{% url 'add_label' %}" style="display:inline-block; padding:8px 12px; background:#007bff; color:#fff; text-decoration:none; border-radius:6px; font-size:15px;">{% trans "Add New Label" %}</a></p>
+  <p><a href="{% url 'accounts_list' %}" style="display:inline-block; padding:8px 12px; background:#007bff; color:#fff; text-decoration:none; border-radius:6px; font-size:15px;">{% trans "Manage Accounts" %}</a></p>
+  <p><a href="{% url 'clear_data' %}" style="display:inline-block; padding:8px 12px; background:#dc3545; color:#fff; text-decoration:none; border-radius:6px; font-size:15px;">{% trans "Clear All Data" %}</a></p>
+
+  <h3>{% trans "Savings Goals" %}</h3>
+  <ul>
+    {% for g in goals %}
+      <li>{{ g.name }}: {{ g.current_amount|format_amount }} / {{ g.target_amount|format_amount }} <a href="{% url 'edit_goal' g.id %}" style="display:inline-block; padding:4px 8px; background:#007bff; color:#fff; text-decoration:none; border-radius:4px; font-size:14px;">{% trans "Edit" %}</a> | <a href="{% url 'delete_goal' g.id %}" style="display:inline-block; padding:4px 8px; background:#dc3545; color:#fff; text-decoration:none; border-radius:4px; font-size:14px;">{% trans "Delete" %}</a></li>
+    {% empty %}
+      <li>{% trans "No goals" %}</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'add_goal' %}" style="display:inline-block; padding:8px 12px; background:#28a745; color:#fff; text-decoration:none; border-radius:6px; font-size:15px;">{% trans "Add Savings Goal" %}</a></p>
+
+  <h3>{% trans "Language" %}</h3>
+  <form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input name="next" type="hidden" value="{{ redirect_to }}">
+    <select name="language">
+      {% get_current_language as LANGUAGE_CODE %}
+      {% get_available_languages as LANGUAGES %}
+      {% get_language_info_list for LANGUAGES as languages %}
+      {% for language in languages %}
+        <option value="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+          {{ language.name_local }}
+        </option>
+      {% endfor %}
+    </select>
+    <button type="submit">{% trans "Change Language" %}</button>
+  </form>
+{% endblock %}

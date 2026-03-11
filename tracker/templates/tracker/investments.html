@@ -1,0 +1,38 @@
+{% extends 'tracker/base.html' %}
+{% load custom_tags %}
+{% block content %}
+  <h2>Investments</h2>
+  <p>Upload a fund CSV (semicolon-separated) or view the repository file.</p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <input type="file" name="file" />
+    <button type="submit" class="btn">Upload</button>
+  </form>
+
+  {% if investments %}
+    <h3>Summary</h3>
+    {% if currency_totals %}
+      <p><strong>Totals by currency:</strong></p>
+      <ul>
+         {% for c,v in currency_totals.items %}
+           <li>{{ c }}: {{ v|format_number }}</li>
+         {% endfor %}
+      </ul>
+    {% endif %}
+    <table>
+      <tr>
+        {% for key in investments.0.keys %}
+          <th>{{ key }}</th>
+        {% endfor %}
+      </tr>
+      {% for inv in investments %}
+         <tr>
+           {% for key, val in inv.items %}
+             <td>{{ val|format_number }}</td>
+           {% endfor %}
+         </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No investments found. Upload a CSV to view data.</p>
+  {% endif %}
+{% endblock %}

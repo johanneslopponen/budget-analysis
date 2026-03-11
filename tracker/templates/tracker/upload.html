@@ -1,0 +1,14 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+  <h2>Upload CSV</h2>
+   <form method="post" enctype="multipart/form-data">{% csrf_token %}
+     {{ form.as_p }}
+     <button type="submit" class="btn">Upload</button>
+   </form>
+   <p>Supported CSV formats:</p>
+   <ul>
+     <li>Swedish format: Datum;Text;Typ;Belopp;Saldo</li>
+     <li>Alternative format: Typ,Produkt,Startdatum,Slutfört datum,Beskrivning,Belopp,Avgift,Valuta,State,Saldo</li>
+   </ul>
+   <p>The system automatically detects the delimiter (comma or semicolon) and maps columns by name.</p>
+{% endblock %}

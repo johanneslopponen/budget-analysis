@@ -1,0 +1,37 @@
+{% load i18n %}
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% trans "Budget Analysis" %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;margin:20px;background:#f7f8fb;color:#111}
+      @media (max-width:600px){body{margin:12px;font-size:15px}}
+      table{border-collapse:collapse;width:100%;display:block;overflow:auto;white-space:nowrap;background:#fff;border-radius:6px}
+      td,th{border:1px solid #e6e6e6;padding:10px}
+      .top{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+      .top a{display:inline-block;padding:8px 12px;background:#007bff;color:#fff;text-decoration:none;border-radius:6px;font-size:15px}
+      .top a:hover{opacity:0.92}
+      .top a:active,.top a:focus{outline:2px solid #0056b3}
+      .chart-container{max-width:100%;overflow:hidden;padding:6px;background:#fff;border-radius:6px;margin-bottom:12px}
+      form{background:#fff;padding:12px;border-radius:6px;margin-bottom:12px}
+      form p{margin:8px 0}
+      input[type="text"],input[type="number"],input[type="date"],select,textarea{padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;box-sizing:border-box}
+      .btn{display:inline-block;padding:10px 14px;background:#28a745;color:#fff;border:none;border-radius:6px;font-size:15px;cursor:pointer}
+      .btn:hover{opacity:0.95}
+      @media (max-width:480px){.top a{flex:1 1 100%;text-align:center;padding:10px}}
+    </style>
+  </head>
+  <body>
+     <div class="top">
+       <a href="{% url 'dashboard' %}">{% trans "Dashboard" %}</a>
+       <a href="{% url 'add_manual' %}">{% trans "Add Manual" %}</a>
+       <a href="{% url 'settings' %}">{% trans "Settings" %}</a>
+        <a href="{% url 'investments' %}" style="background:#6f42c1">{% trans "Investments" %}</a>
+       </div>
+
+     {% block content %}{% endblock %}
+   </body>
+ </html>
